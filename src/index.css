@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 7%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 20% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 20% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 85% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 220 15% 13%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 0 85% 55%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 220 20% 6%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 0 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 0 85% 55%;
+
+    /* Custom tokens */
+    --neon: 0 85% 55%;
+    --neon-glow: 0 0 20px hsl(0 85% 55% / 0.4);
+    --racing-red: 0 85% 55%;
+    --racing-yellow: 45 100% 50%;
+    --racing-carbon: 220 10% 12%;
+    --surface: 220 18% 12%;
+    --surface-elevated: 220 15% 16%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .glow-red {
+    box-shadow: 0 0 20px hsl(0 85% 55% / 0.4), 0 0 60px hsl(0 85% 55% / 0.15), 0 0 100px hsl(0 85% 55% / 0.05);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px hsl(0 85% 55% / 0.4), 0 0 60px hsl(0 85% 55% / 0.15);
+  }
+
+  .glow-red-text {
+    text-shadow: 0 0 30px hsl(0 85% 55% / 0.6), 0 0 60px hsl(0 85% 55% / 0.3);
+  }
+
+  .glow-green-text {
+    text-shadow: 0 0 30px hsl(0 85% 55% / 0.6), 0 0 60px hsl(0 85% 55% / 0.3);
+  }
+
+  .glass-panel {
+    @apply bg-card/80 backdrop-blur-md border border-border rounded-lg;
+    background-image: linear-gradient(135deg, hsl(220 15% 18% / 0.3) 0%, transparent 50%);
+  }
+
+  .carbon-fiber {
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 2px,
+        hsl(220 10% 10% / 0.5) 2px,
+        hsl(220 10% 10% / 0.5) 4px
+      );
+  }
+
+  .grid-bg {
+    background-image: 
+      linear-gradient(hsl(220 15% 18% / 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(220 15% 18% / 0.2) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .racing-stripe {
+    position: relative;
+  }
+
+  .racing-stripe::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, hsl(0 85% 55% / 0.3), transparent 60%);
+    pointer-events: none;
+  }
+
+  .checkered-accent {
+    background-image:
+      linear-gradient(45deg, hsl(220 15% 15%) 25%, transparent 25%),
+      linear-gradient(-45deg, hsl(220 15% 15%) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, hsl(220 15% 15%) 75%),
+      linear-gradient(-45deg, transparent 75%, hsl(220 15% 15%) 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
+  }
+}
